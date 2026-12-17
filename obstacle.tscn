@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d0chdxjj7fr2"]
+
+[ext_resource type="Script" uid="uid://bgehadt0kckuw" path="res://obstacle.gd" id="1_aubd6"]
+[ext_resource type="Texture2D" uid="uid://dkk23rc1n4eao" path="res://obstacles/css.png" id="1_sl1jc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aubd6"]
+
+[node name="Obstacle" type="Area2D" unique_id=328944655]
+collision_layer = 2
+script = ExtResource("1_aubd6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1687369404]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_sl1jc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1371318128]
+shape = SubResource("RectangleShape2D_aubd6")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
