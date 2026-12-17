@@ -1,9 +1,9 @@
+
 extends Node2D
 
 var obstacle_scene = preload("res://obstacle.tscn")
 
 var score = 0
-var target_score = 20
 var lives = 3
 var best_score = 0
 var game_finished = false
@@ -60,9 +60,6 @@ func add_score():
 	score += 1
 	update_score()
 
-	if score >= target_score:
-		finish_game(true)
-
 
 func game_over():
 	if game_finished:
@@ -72,11 +69,11 @@ func game_over():
 	update_lives()
 
 	if lives <= 0:
-		finish_game(false)
+		finish_game()
 
 
 func update_score():
-	$HUD/ScoreLabel.text = "Score: " + str(score) + " / " + str(target_score)
+	$HUD/ScoreLabel.text = "Score: " + str(score)
 
 
 func update_lives():
@@ -87,7 +84,7 @@ func update_best_score():
 	$HUD/BestScoreLabel.text = "Best Score: " + str(best_score)
 
 
-func finish_game(won: bool):
+func finish_game():
 	game_finished = true
 	$ObstacleTimer.stop()
 
@@ -97,14 +94,13 @@ func finish_game(won: bool):
 
 	update_best_score()
 
-	if won:
-		title_label.text = "YOU WIN!"
-		title_label.add_theme_color_override("font_color", Color("#76E69A"))
-	else:
-		title_label.text = "GAME OVER"
-		title_label.add_theme_color_override("font_color", Color("#FF6464"))
+	title_label.text = "GAME OVER"
+	title_label.add_theme_color_override(
+		"font_color",
+		Color("#FF6464")
+	)
 
-	final_score_label.text = "Final Score: " + str(score) + " / " + str(target_score)
+	final_score_label.text = "Final Score: " + str(score)
 	result_best_label.text = "Best Score: " + str(best_score)
 
 	$HUD/ScoreLabel.hide()
