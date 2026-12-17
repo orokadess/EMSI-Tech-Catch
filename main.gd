@@ -80,9 +80,7 @@ func update_score():
 
 
 func update_lives():
-	$HUD/LivesLabel.text = "Lives: " + "♥ ".repeat(lives) + "♡ ".repeat(3 - lives)
-	$HUD/LivesLabel.add_theme_color_override("font_color", Color("#FF4545"))
-	$HUD/LivesLabel.add_theme_font_size_override("font_size", 30)
+	$HUD/LivesLabel.text = "Lives: " + str(lives) + " / 3"
 
 
 func update_best_score():
