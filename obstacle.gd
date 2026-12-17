@@ -16,34 +16,40 @@ func _ready():
 	if is_bad:
 		folder = "res://bad_obstacles/"
 
-	var images = []
-	var files = DirAccess.get_files_at(folder)
+	var images: Array[String] = []
+
+	var files = ResourceLoader.list_directory(folder)
 
 	for file in files:
-		if file.ends_with(".png"):
+		if file.to_lower().ends_with(".png"):
 			images.append(folder + file)
 
-	if not images.is_empty():
-		$Sprite2D.texture = load(images.pick_random())
-
-		var texture_size = $Sprite2D.texture.get_size()
-
-		var scale_factor = target_size / max(
-			texture_size.x,
-			texture_size.y
-		)
-
-		$Sprite2D.scale = Vector2(
-			scale_factor,
-			scale_factor
-		)
-
-		$Sprite2D.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-
-	else:
+	if images.is_empty():
 		print("Aucune image dans ", folder)
 		queue_free()
 		return
+
+	var texture = ResourceLoader.load(images.pick_random()) as Texture2D
+
+	if texture == null:
+		queue_free()
+		return
+
+	$Sprite2D.texture = texture
+
+	var texture_size = texture.get_size()
+
+	var scale_factor = target_size / max(
+		texture_size.x,
+		texture_size.y
+	)
+
+	$Sprite2D.scale = Vector2(
+		scale_factor,
+		scale_factor
+	)
+
+	$Sprite2D.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
